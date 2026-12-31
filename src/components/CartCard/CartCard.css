@@ -1,0 +1,121 @@
+.cart_card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: 10px;
+  background-color: #0d0e0e;
+  gap: 1.5rem;
+  animation: 0.5s ease-out cart_slidein;
+}
+
+.cart_card_image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background-color: rgb(35, 30, 18);
+  border-radius: 10px;
+  aspect-ratio: 1/1;
+  max-width: clamp(4.5rem, 23vw, 8rem);
+}
+
+.cart_card_image img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+}
+
+.cart_card_info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.cart_card_title {
+  font-family: "Cormorant Garamond", Impact, Haettenschweiler, sans-serif;
+  font-weight: 900;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cart_card_price {
+  color: #ffc341;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.cart_card_actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: max-content;
+}
+
+.cart_card_actions button {
+  background: none;
+  border: 1px solid rgba(35, 30, 18, 0.7);
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  width: 2rem;
+  padding: 0;
+  aspect-ratio: 1/1;
+  transition:
+    border-color 0.22s ease-in-out,
+    color 0.22s ease-in-out,
+    transform 0.08s ease-in-out;
+  &:hover {
+    border-color: #ffc341;
+    color: #ffc341;
+  }
+  &:active {
+    transform: scale(0.98) translateY(1px);
+  }
+}
+
+.cart_card_actions span {
+  font-size: clamp(0.8rem, 3vw, 1rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.cart_card_group {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.cart_card_remove {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #a6a5a3;
+  transition: all 0.22s ease-in-out;
+  &:hover {
+    color: #ff0f0f;
+  }
+}
+
+@keyframes cart_slidein {
+  from {
+    transform: translateX(2rem);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .cart_card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

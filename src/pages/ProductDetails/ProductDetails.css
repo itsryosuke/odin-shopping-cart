@@ -1,0 +1,133 @@
+.product_details {
+  display: flex;
+  align-items: center;
+  gap: 5rem;
+  padding: 6rem 5rem;
+}
+
+.product_image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 43rem;
+  min-width: 0;
+  flex: 1 1 0;
+  background-color: #1d1910;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  animation: 0.45s ease-out product_slidein;
+}
+
+.product_image img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+}
+
+.product_text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  color: #a6a5a3;
+  animation: 0.5s 0.15s ease-out backwards product_slidein;
+}
+
+.spaced_text {
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+}
+
+.product_title {
+  font-family: "Cormorant Garamond", Impact, Haettenschweiler, sans-serif;
+  color: white;
+  font-size: clamp(1.7rem, 3vw, 3rem);
+}
+
+.product_price {
+  color: white;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+}
+
+.product_description {
+  font-size: clamp(0.8rem, 1vw, 1rem);
+}
+
+.product_button {
+  max-width: max-content;
+  padding: 0.8rem 2rem;
+  padding-right: calc(2rem - 4px);
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  cursor: pointer;
+  color: white;
+  background-color: #0d0e0e;
+  border: none;
+  transition:
+    background-color 0.3s ease-in-out,
+    transform 0.08s ease-in-out;
+  &:hover {
+    background-color: #805700;
+  }
+  &:active {
+    transform: scale(0.98) translateY(1px);
+    filter: brightness(90%);
+  }
+}
+
+.product_actions {
+  display: flex;
+  flex-direction: column;
+  max-width: max-content;
+  gap: 1.5rem;
+}
+
+.product_quantity button {
+  padding: 0.8rem 1rem;
+  font-size: 1.2rem;
+  letter-spacing: normal;
+}
+
+.product_quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 2rem;
+  flex: 1 1 0;
+  gap: 1rem;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes product_slidein {
+  from {
+    transform: translateX(3rem);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 800px) {
+  .product_details {
+    flex-direction: column;
+  }
+
+  .product_text {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .product_details {
+    padding: 3rem 2.5rem;
+  }
+}

@@ -1,0 +1,96 @@
+.toast {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 1rem;
+  border-radius: 10px;
+  background-color: #0d0e0e;
+  color: white;
+  overflow: hidden;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    0 12px 32px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 195, 65, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: min(30rem, calc(100vw - 2rem));
+  animation:
+    0.3s ease-out slide_in,
+    0.3s calc(var(--duration) - 300ms) ease-in forwards slide_out;
+}
+
+.toast_title {
+  letter-spacing: 4px;
+  font-size: clamp(0.9rem, 3vw, 1.3rem);
+  color: #ffc341;
+  font-family: "Cormorant Garamond", Impact, Haettenschweiler, sans-serif;
+  font-weight: 900;
+}
+
+.toast_details {
+  padding: 0.8rem 2rem 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  min-width: 0;
+  font-size: clamp(0.8rem, 2vw, 0.9rem);
+}
+
+.toast_bar {
+  width: 100%;
+  height: 0.2rem;
+  background-color: #ffc341;
+  animation: var(--duration) linear forwards deplete;
+  transform-origin: left;
+}
+
+.toast_bar_container {
+  background-color: rgba(255, 255, 255, 0.1);
+  width: 100%;
+  height: 0.2rem;
+}
+
+@keyframes deplete {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes slide_in {
+  from {
+    transform: translateX(6rem);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide_out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(6rem);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 550px) {
+  .toast {
+    width: 100%;
+  }
+
+  .toasts_container {
+    left: 5%;
+  }
+}

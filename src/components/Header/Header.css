@@ -1,0 +1,66 @@
+header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #805700;
+  color: white;
+  padding: 1rem 0;
+}
+
+.header_icons {
+  position: absolute;
+  right: 5%;
+  transform: translate(50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 1rem;
+}
+
+.page_title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 700;
+  font-family: "Cormorant Garamond", Impact, Haettenschweiler, sans-serif;
+}
+
+.main_title {
+  font-size: 2.7rem;
+  letter-spacing: 3px;
+}
+
+.under_title {
+  font-size: 0.8rem;
+  letter-spacing: 5px;
+}
+
+.cart_badge {
+  position: absolute;
+  top: -30%;
+  right: -30%;
+  min-width: 1.3rem;
+  aspect-ratio: 1/1;
+  border-radius: 999px;
+  padding: 0 0.1rem;
+  line-height: normal;
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 900;
+  border: 1px solid #805700;
+}
+
+.header_icons a {
+  transition: all 0.13s ease-in-out;
+  &:hover {
+    transform: translateY(-2px);
+  }
+  &:active {
+    transform: scale(0.98);
+    filter: brightness(90%);
+  }
+}
